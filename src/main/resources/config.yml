@@ -1,0 +1,47 @@
+enabled: true
+# BHop movement uses Source-style air acceleration.
+# Speeds are blocks/second at 20 TPS.
+# Reference speed used by the HUD; it is not a hard cap on accumulated momentum.
+maximum-speed: 20.0
+
+# Source-style air movement settings.
+# Air wish speed is the speed limit used for the requested direction, in blocks/second.
+# It is deliberately lower than maximum-speed; the total momentum can exceed it.
+air-wish-speed: 2.4
+# Air acceleration coefficient (per second). 12.0 is a responsive CS-like starting point.
+# The plugin applies it only along the requested direction and clamps the velocity projection.
+air-acceleration: 12.0
+
+# How long the movement chain may remain active after landing (20 ticks = 1 sec).
+landing-window-ticks: 3
+
+# First jump still requires sprinting; A/D movement can continue an existing chain.
+boost-over-one-block: true
+silent-after-second-jump: true
+play-music-while-bhopping: true
+
+# Optional local override relative to plugins/BHop/. If absent, use bundled BHop!.nbs.
+music-file: 'bhop.nbs'
+music-volume: 0.7
+
+# Smooth start; volume follows speed / maximum-speed. 20 ticks = 1 second at 20 TPS.
+music-fade-in-ticks: 20
+music-fade-out-ticks: 40
+
+# Seconds to wait after the song ends before looping; decimals allowed (0-3600).
+# Server ticks are used: 20 ticks = 1 second at 20 TPS.
+time-wait-before-repeat: 0
+
+# Legacy movement settings from BHop 1.0.16. They are ignored by the new
+# Source-style momentum model; safe to remove from an old config.yml:
+boost-per-jump: 4.0
+first-jump-speed-ratio: 0.6
+air-boost-per-tick: 1.0
+strafe-air-boost-per-tick: 0.5
+turn-degrees-per-tick: 4.0
+assisted-turn-degrees-per-tick: 10.0
+
+# Register optional bhop territory flags; missing/unset flags allow BHop.
+territory-hooks:
+  residence: true
+  towny: true

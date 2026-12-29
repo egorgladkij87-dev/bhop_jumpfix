@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+}
+
+group = 'online.beanish'
+version = '1.0.18'
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.278-stable'
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.278-stable'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    test {
+        java.srcDirs = ['tests']
+    }
+}
+
+// The project uses a plain JavaExec self-test (MomentumTest), not JUnit tests.
+// Keep Gradle 9's empty test-discovery check from failing the build.
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
+
+tasks.register('momentumTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'online.beanish.bhop.MomentumTest'
+}
+
+tasks.named('check') {
+    dependsOn 'momentumTest'
+}
+
+jar {
+    archiveBaseName = 'BHop'
+    from 'LICENSE'
+}
